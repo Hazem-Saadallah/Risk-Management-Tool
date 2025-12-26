@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Risks - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-exclamation-triangle"></i> Risk Assessment</h1>
+    <a href="{{ url_for('risk.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add Risk
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Asset</th>
+                        <th>Threat</th>
+                        <th>Likelihood</th>
+                        <th>Impact</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for risk in risks %}
+                    <tr>
+                        <td>{{ risk.id }}</td>
+                        <td>{{ risk.title }}</td>
+                        <td>{{ risk.asset.name if risk.asset else 'N/A' }}</td>
+                        <td>{{ risk.threat.name if risk.threat else 'N/A' }}</td>
+                        <td>
+                            <span class="badge bg-secondary">{{ risk.likelihood }}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">{{ risk.impact }}</span>
+                        </td>
+                        <td><strong>{{ risk.risk_score }}</strong></td>
+                        <td>
+                            {% if risk.risk_level == 'Critical' %}
+                                <span class="badge bg-danger">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'High' %}
+                                <span class="badge bg-warning">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'Medium' %}
+                                <span class="badge bg-info">{{ risk.risk_level }}</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ risk.risk_level }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('risk.edit', risk_id=risk.id) }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <!-- <a href="{{ url_for('risk.treatment', risk_id=risk.id) }}" class="btn btn-sm btn-info"> -->
+                            <!--     <i class="fas fa-shield-alt"></i> -->
+                            <!-- </a> -->
+                            <form method="POST" action="{{ url_for('risk.delete', risk_id=risk.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

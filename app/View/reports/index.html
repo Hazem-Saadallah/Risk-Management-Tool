@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Risk Management Tool{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-file-alt"></i> Reports</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-file-excel fa-5x text-success mb-3"></i>
+                <h3>Excel Report</h3>
+                <p>Export comprehensive risk assessment data to Excel format</p>
+                <a href="{{ url_for('report.export_excel') }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-download"></i> Download Excel
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-file-pdf fa-5x text-danger mb-3"></i>
+                <h3>PDF Report</h3>
+                <p>Export formatted risk assessment report to PDF format</p>
+                <a href="{{ url_for('report.export_pdf') }}" class="btn btn-danger btn-lg">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Report Contents</h5>
+    </div>
+    <div class="card-body">
+        <ul>
+            <li>Summary statistics</li>
+            <li>Risk distribution by level</li>
+            <li>Complete asset inventory</li>
+            <li>Risk assessments with scores</li>
+            <li>Treatment plans and status</li>
+            <li>Risk matrix visualization</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

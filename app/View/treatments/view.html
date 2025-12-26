@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}View Treatment - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-eye"></i> Treatment Plan Details</h1>
+            <div>
+                <a href="{{ url_for('treatment.edit', treatment_id=treatment.id) }}" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{{ url_for('treatment.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-info-circle"></i> Associated Risk</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Risk Title:</strong> {{ risk.title }}</p>
+                        <p><strong>Asset:</strong> {{ risk.asset.name }}</p>
+                        <p><strong>Threat:</strong> {{ risk.threat.name }}</p>
+                        <p><strong>Vulnerability:</strong> {{ risk.vulnerability.name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Risk Level:</strong> 
+                            {% if risk.risk_level == 'Critical' %}
+                                <span class="badge bg-danger">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'High' %}
+                                <span class="badge bg-warning">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'Medium' %}
+                                <span class="badge bg-info">{{ risk.risk_level }}</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ risk.risk_level }}</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Original Risk Score:</strong> {{ risk.risk_score }} ({{ risk.likelihood }}×{{ risk.impact }})</p>
+                        <p><strong>Residual Risk Score:</strong> 
+                            {% if treatment.residual_risk_score %}
+                                {{ treatment.residual_risk_score }} ({{ treatment.residual_likelihood }}×{{ treatment.residual_impact }})
+                            {% else %}
+                                Not calculated
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5><i class="fas fa-shield-alt"></i> Treatment Strategy</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Strategy:</strong> <span class="badge bg-primary fs-6">{{ treatment.strategy }}</span></p>
+                <p><strong>Status:</strong> 
+                    {% if treatment.status == 'Completed' %}
+                        <span class="badge bg-success fs-6">{{ treatment.status }}</span>
+                    {% elif treatment.status == 'In Progress' %}
+                        <span class="badge bg-info fs-6">{{ treatment.status }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary fs-6">{{ treatment.status }}</span>
+                    {% endif %}
+                </p>
+                <p><strong>Description:</strong></p>
+                <p>{{ treatment.description or 'No description provided' }}</p>
+                <p><strong>Action Plan:</strong></p>
+                <p style="white-space: pre-wrap;">{{ treatment.action_plan or 'No action plan provided' }}</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-calendar-alt"></i> Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Implementation Date:</strong> {{ treatment.implementation_date.strftime('%Y-%m-%d') if treatment.implementation_date else 'Not set' }}</p>
+                        <p><strong>Target Completion:</strong> {{ treatment.target_completion_date.strftime('%Y-%m-%d') if treatment.target_completion_date else 'Not set' }}</p>
+                        <p><strong>Actual Completion:</strong> {{ treatment.actual_completion_date.strftime('%Y-%m-%d') if treatment.actual_completion_date else 'Not completed yet' }}</p>
+                        <p><strong>Responsible Person:</strong> {{ treatment.responsible_person or 'Unassigned' }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-dollar-sign"></i> Budget</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Estimated Cost:</strong> ${{ '{:,.2f}'.format(treatment.estimated_cost) if treatment.estimated_cost else '0.00' }}</p>
+                        <p><strong>Actual Cost:</strong> ${{ '{:,.2f}'.format(treatment.actual_cost) if treatment.actual_cost else '0.00' }}</p>
+                        {% if treatment.estimated_cost and treatment.actual_cost %}
+                        <p><strong>Variance:</strong> 
+                            {% set variance = treatment.actual_cost - treatment.estimated_cost %}
+                            {% if variance > 0 %}
+                                <span class="text-danger">+${{ '{:,.2f}'.format(variance) }}</span>
+                            {% elif variance < 0 %}
+                                <span class="text-success">-${{ '{:,.2f}'.format(abs(variance)) }}</span>
+                            {% else %}
+                                <span class="text-muted">$0.00</span>
+                            {% endif %}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

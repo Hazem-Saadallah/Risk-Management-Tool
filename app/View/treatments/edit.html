@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Treatment - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10">
+        <h1 class="mb-4"><i class="fas fa-edit"></i> Edit Treatment Plan</h1>
+        
+        <div class="card mb-3">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-info-circle"></i> Risk Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Title:</strong> {{ risk.title }}</p>
+                        <p><strong>Asset:</strong> {{ risk.asset.name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Risk Level:</strong> 
+                            {% if risk.risk_level == 'Critical' %}
+                                <span class="badge bg-danger">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'High' %}
+                                <span class="badge bg-warning">{{ risk.risk_level }}</span>
+                            {% elif risk.risk_level == 'Medium' %}
+                                <span class="badge bg-info">{{ risk.risk_level }}</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ risk.risk_level }}</span>
+                            {% endif %}
+                        </p>
+                        <p><strong>Current Score:</strong> {{ risk.risk_score }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('treatment.edit', treatment_id=treatment.id) }}">
+                    <h5 class="mb-3">Treatment Strategy</h5>
+                    
+                    <div class="mb-3">
+                        <label for="strategy" class="form-label">Strategy *</label>
+                        <select class="form-select" id="strategy" name="strategy" required>
+                            <option value="Mitigate" {% if treatment.strategy == 'Mitigate' %}selected{% endif %}>Mitigate - Reduce likelihood or impact</option>
+                            <option value="Accept" {% if treatment.strategy == 'Accept' %}selected{% endif %}>Accept - Accept the risk as is</option>
+                            <option value="Transfer" {% if treatment.strategy == 'Transfer' %}selected{% endif %}>Transfer - Transfer to third party</option>
+                            <option value="Avoid" {% if treatment.strategy == 'Avoid' %}selected{% endif %}>Avoid - Eliminate the risk source</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ treatment.description }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="action_plan" class="form-label">Action Plan</label>
+                        <textarea class="form-control" id="action_plan" name="action_plan" rows="4">{{ treatment.action_plan }}</textarea>
+                    </div>
+                    
+                    <hr>
+                    <h5 class="mb-3">Implementation Details</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="responsible_person" class="form-label">Responsible Person</label>
+                            <input type="text" class="form-control" id="responsible_person" name="responsible_person" value="{{ treatment.responsible_person }}">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Status *</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Pending" {% if treatment.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="In Progress" {% if treatment.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                <option value="Completed" {% if treatment.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="implementation_date" class="form-label">Implementation Date</label>
+                            <input type="date" class="form-control" id="implementation_date" name="implementation_date" value="{{ treatment.implementation_date.strftime('%Y-%m-%d') if treatment.implementation_date else '' }}">
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="target_completion_date" class="form-label">Target Completion</label>
+                            <input type="date" class="form-control" id="target_completion_date" name="target_completion_date" value="{{ treatment.target_completion_date.strftime('%Y-%m-%d') if treatment.target_completion_date else '' }}">
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="actual_completion_date" class="form-label">Actual Completion</label>
+                            <input type="date" class="form-control" id="actual_completion_date" name="actual_completion_date" value="{{ treatment.actual_completion_date.strftime('%Y-%m-%d') if treatment.actual_completion_date else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="estimated_cost" class="form-label">Estimated Cost ($)</label>
+                            <input type="number" class="form-control" id="estimated_cost" name="estimated_cost" step="0.01" min="0" value="{{ treatment.estimated_cost or 0 }}">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="actual_cost" class="form-label">Actual Cost ($)</label>
+                            <input type="number" class="form-control" id="actual_cost" name="actual_cost" step="0.01" min="0" value="{{ treatment.actual_cost or 0 }}">
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <h5 class="mb-3">Residual Risk Assessment</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="residual_likelihood" class="form-label">Residual Likelihood (1-5)</label>
+                            <select class="form-select" id="residual_likelihood" name="residual_likelihood">
+                                <option value="">Not assessed yet</option>
+                                <option value="1" {% if treatment.residual_likelihood == 1 %}selected{% endif %}>1 - Very Low</option>
+                                <option value="2" {% if treatment.residual_likelihood == 2 %}selected{% endif %}>2 - Low</option>
+                                <option value="3" {% if treatment.residual_likelihood == 3 %}selected{% endif %}>3 - Medium</option>
+                                <option value="4" {% if treatment.residual_likelihood == 4 %}selected{% endif %}>4 - High</option>
+                                <option value="5" {% if treatment.residual_likelihood == 5 %}selected{% endif %}>5 - Very High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="residual_impact" class="form-label">Residual Impact (1-5)</label>
+                            <select class="form-select" id="residual_impact" name="residual_impact">
+                                <option value="">Not assessed yet</option>
+                                <option value="1" {% if treatment.residual_impact == 1 %}selected{% endif %}>1 - Very Low</option>
+                                <option value="2" {% if treatment.residual_impact == 2 %}selected{% endif %}>2 - Low</option>
+                                <option value="3" {% if treatment.residual_impact == 3 %}selected{% endif %}>3 - Medium</option>
+                                <option value="4" {% if treatment.residual_impact == 4 %}selected{% endif %}>4 - High</option>
+                                <option value="5" {% if treatment.residual_impact == 5 %}selected{% endif %}>5 - Very High</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('treatment.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Treatment Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

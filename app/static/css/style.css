@@ -1,0 +1,64 @@
+/* Custom styles for Risk Management Tool */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.risk-matrix td {
+    transition: all 0.3s ease;
+}
+
+.risk-matrix td:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.table {
+    background-color: white;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.8em;
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Dashboard cards */
+.card.bg-primary, 
+.card.bg-warning, 
+.card.bg-danger, 
+.card.bg-success {
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Risk matrix responsive */
+@media (max-width: 768px) {
+    .risk-matrix {
+        font-size: 0.8rem;
+    }
+    
+    .risk-matrix td {
+        min-width: 80px !important;
+        height: 80px !important;
+    }
+}

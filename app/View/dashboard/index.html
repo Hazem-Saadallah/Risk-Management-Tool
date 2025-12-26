@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Risk Management Tool{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Assets</h5>
+                <h2>{{ total_assets }}</h2>
+                <i class="fas fa-box fa-3x opacity-25 position-absolute" style="right: 20px; bottom: 20px;"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Risks</h5>
+                <h2>{{ total_risks }}</h2>
+                <i class="fas fa-exclamation-triangle fa-3x opacity-25 position-absolute" style="right: 20px; bottom: 20px;"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5 class="card-title">Critical Risks</h5>
+                <h2>{{ risk_level_data.get('Critical', 0) }}</h2>
+                <i class="fas fa-fire fa-3x opacity-25 position-absolute" style="right: 20px; bottom: 20px;"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Low Risks</h5>
+                <h2>{{ risk_level_data.get('Low', 0) }}</h2>
+                <i class="fas fa-check-circle fa-3x opacity-25 position-absolute" style="right: 20px; bottom: 20px;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-pie"></i> Risk Distribution</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Risk Level</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-danger">Critical</span></td>
+                            <td>{{ risk_level_data.get('Critical', 0) }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning">High</span></td>
+                            <td>{{ risk_level_data.get('High', 0) }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info">Medium</span></td>
+                            <td>{{ risk_level_data.get('Medium', 0) }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">Low</span></td>
+                            <td>{{ risk_level_data.get('Low', 0) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tasks"></i> Treatment Status</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-secondary">Pending</span></td>
+                            <td>{{ treatment_status_data.get('Pending', 0) }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-primary">In Progress</span></td>
+                            <td>{{ treatment_status_data.get('In Progress', 0) }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-success">Completed</span></td>
+                            <td>{{ treatment_status_data.get('Completed', 0) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clock"></i> Recent Risks</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Asset</th>
+                            <th>Risk Level</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for risk in recent_risks %}
+                        <tr>
+                            <td>{{ risk.title }}</td>
+                            <td>{{ risk.asset.name }}</td>
+                            <td>
+                                {% if risk.risk_level == 'Critical' %}
+                                    <span class="badge bg-danger">{{ risk.risk_level }}</span>
+                                {% elif risk.risk_level == 'High' %}
+                                    <span class="badge bg-warning">{{ risk.risk_level }}</span>
+                                {% elif risk.risk_level == 'Medium' %}
+                                    <span class="badge bg-info">{{ risk.risk_level }}</span>
+                                {% else %}
+                                    <span class="badge bg-success">{{ risk.risk_level }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ risk.risk_score }}</td>
+                            <td>{{ risk.assessment_date.strftime('%Y-%m-%d') if risk.assessment_date else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Treatment - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="mb-4"><i class="fas fa-shield-alt"></i> Risk Treatment Plan</h1>
+        
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5>Risk Details</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Title:</strong> {{ risk.title }}</p>
+                <p><strong>Asset:</strong> {{ risk.asset.name }}</p>
+                <p><strong>Risk Level:</strong> 
+                    {% if risk.risk_level == 'Critical' %}
+                        <span class="badge bg-danger">{{ risk.risk_level }}</span>
+                    {% elif risk.risk_level == 'High' %}
+                        <span class="badge bg-warning">{{ risk.risk_level }}</span>
+                    {% elif risk.risk_level == 'Medium' %}
+                        <span class="badge bg-info">{{ risk.risk_level }}</span>
+                    {% else %}
+                        <span class="badge bg-success">{{ risk.risk_level }}</span>
+                    {% endif %}
+                </p>
+                <p><strong>Risk Score:</strong> {{ risk.risk_score }}</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('risk.treatment', risk_id=risk.id) }}">
+                    <div class="mb-3">
+                        <label for="strategy" class="form-label">Treatment Strategy *</label>
+                        <select class="form-select" id="strategy" name="strategy" required>
+                            <option value="">Select Strategy</option>
+                            <option value="Mitigate">Mitigate - Reduce likelihood or impact</option>
+                            <option value="Accept">Accept - Accept the risk</option>
+                            <option value="Transfer">Transfer - Transfer to third party</option>
+                            <option value="Avoid">Avoid - Eliminate the risk source</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Treatment Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="action_plan" class="form-label">Action Plan</label>
+                        <textarea class="form-control" id="action_plan" name="action_plan" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="responsible_person" class="form-label">Responsible Person</label>
+                        <input type="text" class="form-control" id="responsible_person" name="responsible_person">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="estimated_cost" class="form-label">Estimated Cost ($)</label>
+                            <input type="number" class="form-control" id="estimated_cost" name="estimated_cost" step="0.01" min="0" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('risk.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Treatment Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

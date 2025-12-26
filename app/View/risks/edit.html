@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Risk - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="mb-4"><i class="fas fa-edit"></i> Edit Risk Assessment</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('risk.edit', risk_id=risk.id) }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Risk Title *</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ risk.title }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ risk.description }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="asset_id" class="form-label">Asset *</label>
+                        <select class="form-select" id="asset_id" name="asset_id" required>
+                            {% for asset in assets %}
+                            <option value="{{ asset.id }}" {% if asset.id == risk.asset_id %}selected{% endif %}>
+                                {{ asset.name }} ({{ asset.asset_type }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="threat_id" class="form-label">Threat *</label>
+                        <select class="form-select" id="threat_id" name="threat_id" required>
+                            {% for threat in threats %}
+                            <option value="{{ threat.id }}" {% if threat.id == risk.threat_id %}selected{% endif %}>
+                                {{ threat.name }} ({{ threat.category }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="vulnerability_id" class="form-label">Vulnerability *</label>
+                        <select class="form-select" id="vulnerability_id" name="vulnerability_id" required>
+                            {% for vulnerability in vulnerabilities %}
+                            <option value="{{ vulnerability.id }}" {% if vulnerability.id == risk.vulnerability_id %}selected{% endif %}>
+                                {{ vulnerability.name }} ({{ vulnerability.severity }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="likelihood" class="form-label">Likelihood (1-5) *</label>
+                            <select class="form-select" id="likelihood" name="likelihood" required>
+                                <option value="1" {% if risk.likelihood == 1 %}selected{% endif %}>1 - Very Low</option>
+                                <option value="2" {% if risk.likelihood == 2 %}selected{% endif %}>2 - Low</option>
+                                <option value="3" {% if risk.likelihood == 3 %}selected{% endif %}>3 - Medium</option>
+                                <option value="4" {% if risk.likelihood == 4 %}selected{% endif %}>4 - High</option>
+                                <option value="5" {% if risk.likelihood == 5 %}selected{% endif %}>5 - Very High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="impact" class="form-label">Impact (1-5) *</label>
+                            <select class="form-select" id="impact" name="impact" required>
+                                <option value="1" {% if risk.impact == 1 %}selected{% endif %}>1 - Very Low</option>
+                                <option value="2" {% if risk.impact == 2 %}selected{% endif %}>2 - Low</option>
+                                <option value="3" {% if risk.impact == 3 %}selected{% endif %}>3 - Medium</option>
+                                <option value="4" {% if risk.impact == 4 %}selected{% endif %}>4 - High</option>
+                                <option value="5" {% if risk.impact == 5 %}selected{% endif %}>5 - Very High</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('risk.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

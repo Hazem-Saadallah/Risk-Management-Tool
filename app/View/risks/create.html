@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Create Risk - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="mb-4"><i class="fas fa-plus"></i> Add New Risk Assessment</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('risk.create') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Risk Title *</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="asset_id" class="form-label">Asset *</label>
+                        <select class="form-select" id="asset_id" name="asset_id" required>
+                            <option value="">Select Asset</option>
+                            {% for asset in assets %}
+                            <option value="{{ asset.id }}">{{ asset.name }} ({{ asset.asset_type }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="threat_id" class="form-label">Threat *</label>
+                        <select class="form-select" id="threat_id" name="threat_id" required>
+                            <option value="">Select Threat</option>
+                            {% for threat in threats %}
+                            <option value="{{ threat.id }}">{{ threat.name }} ({{ threat.category }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="vulnerability_id" class="form-label">Vulnerability *</label>
+                        <select class="form-select" id="vulnerability_id" name="vulnerability_id" required>
+                            <option value="">Select Vulnerability</option>
+                            {% for vulnerability in vulnerabilities %}
+                            <option value="{{ vulnerability.id }}">{{ vulnerability.name }} ({{ vulnerability.severity }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="likelihood" class="form-label">Likelihood (1-5) *</label>
+                            <select class="form-select" id="likelihood" name="likelihood" required>
+                                <option value="">Select Likelihood</option>
+                                <option value="1">1 - Very Low</option>
+                                <option value="2">2 - Low</option>
+                                <option value="3">3 - Medium</option>
+                                <option value="4">4 - High</option>
+                                <option value="5">5 - Very High</option>
+                            </select>
+                            <small class="form-text text-muted">Probability of occurrence</small>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="impact" class="form-label">Impact (1-5) *</label>
+                            <select class="form-select" id="impact" name="impact" required>
+                                <option value="">Select Impact</option>
+                                <option value="1">1 - Very Low</option>
+                                <option value="2">2 - Low</option>
+                                <option value="3">3 - Medium</option>
+                                <option value="4">4 - High</option>
+                                <option value="5">5 - Very High</option>
+                            </select>
+                            <small class="form-text text-muted">Severity of consequences</small>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <strong>Risk Score:</strong> Likelihood × Impact<br>
+                        <strong>Risk Levels:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Low: 1-5</li>
+                            <li>Medium: 6-12</li>
+                            <li>High: 13-19</li>
+                            <li>Critical: 20-25</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('risk.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Risk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

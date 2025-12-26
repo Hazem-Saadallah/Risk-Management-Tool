@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Risk Matrix - Risk Management Tool{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-th"></i> Risk Matrix</h1>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered risk-matrix">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 100px;">Impact →<br>Likelihood ↓</th>
+                        <th class="text-center bg-light">Very Low<br>(1)</th>
+                        <th class="text-center bg-light">Low<br>(2)</th>
+                        <th class="text-center bg-light">Medium<br>(3)</th>
+                        <th class="text-center bg-light">High<br>(4)</th>
+                        <th class="text-center bg-light">Very High<br>(5)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set likelihood_labels = ['Very High (5)', 'High (4)', 'Medium (3)', 'Low (2)', 'Very Low (1)'] %}
+                    {% for i in range(5) %}
+                    <tr>
+                        <td class="text-center bg-light"><strong>{{ likelihood_labels[i] }}</strong></td>
+                        {% for j in range(5) %}
+                        {% set risks_in_cell = matrix_data[i][j] %}
+                        {% set score = (5 - i) * (j + 1) %}
+                        {% if score <= 5 %}
+                            {% set bg_color = 'bg-success' %}
+                            {% set level = 'Low' %}
+                        {% elif score <= 12 %}
+                            {% set bg_color = 'bg-warning' %}
+                            {% set level = 'Medium' %}
+                        {% elif score <= 19 %}
+                            {% set bg_color = 'bg-danger' %}
+                            {% set level = 'High' %}
+                        {% else %}
+                            {% set bg_color = 'bg-danger' %}
+                            {% set level = 'Critical' %}
+                        {% endif %}
+                        
+                        <td class="{{ bg_color }} text-white" style="min-width: 150px; height: 100px; vertical-align: top;">
+                            <div class="p-2">
+                                <small><strong>{{ level }} ({{ score }})</strong></small>
+                                <hr class="my-1 bg-white">
+                                {% if risks_in_cell %}
+                                    <small>
+                                        {% for risk in risks_in_cell %}
+                                        <div class="mb-1">• {{ risk.title[:20] }}...</div>
+                                        {% endfor %}
+                                        <strong>Total: {{ risks_in_cell|length }}</strong>
+                                    </small>
+                                {% else %}
+                                    <small>No risks</small>
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="mt-4">
+            <h5>Legend:</h5>
+            <div class="d-flex gap-3">
+                <span class="badge bg-success p-2">Low Risk (1-5)</span>
+                <span class="badge bg-warning p-2">Medium Risk (6-12)</span>
+                <span class="badge bg-danger p-2">High Risk (13-19)</span>
+                <span class="badge bg-danger p-2">Critical Risk (20-25)</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

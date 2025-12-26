@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Vulnerability - Risk Management Tool{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1 class="mb-4"><i class="fas fa-edit"></i> Edit Vulnerability</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('vulnerability.edit', vulnerability_id=vulnerability.id) }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Vulnerability Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ vulnerability.name }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ vulnerability.description }}</textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="severity" class="form-label">Severity *</label>
+                            <select class="form-select" id="severity" name="severity" required>
+                                <option value="Critical" {% if vulnerability.severity == 'Critical' %}selected{% endif %}>Critical</option>
+                                <option value="High" {% if vulnerability.severity == 'High' %}selected{% endif %}>High</option>
+                                <option value="Medium" {% if vulnerability.severity == 'Medium' %}selected{% endif %}>Medium</option>
+                                <option value="Low" {% if vulnerability.severity == 'Low' %}selected{% endif %}>Low</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="cve_id" class="form-label">CVE ID</label>
+                            <input type="text" class="form-control" id="cve_id" name="cve_id" value="{{ vulnerability.cve_id }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="affected_systems" class="form-label">Affected Systems</label>
+                        <textarea class="form-control" id="affected_systems" name="affected_systems" rows="2">{{ vulnerability.affected_systems }}</textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('vulnerability.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Vulnerability
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
